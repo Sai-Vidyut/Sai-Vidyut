@@ -37,16 +37,16 @@
       </g>
 
       <g font-size="13" letter-spacing="1.8" fill="#0D9488">
-        <text x="57" y="152">RAZORFLOW</text>
+        <text x="57" y="152">PEFFLE</text>
         <text x="57" y="264">DOCNA</text>
         <text x="57" y="376">BLUEPRINT</text>
       </g>
 
       <g font-size="17" fill="#3C4753">
-        <text x="57" y="184">buyer intent in</text><text x="57" y="208">plain language</text>
-        <text x="343" y="184">Gemini extracts a</text><text x="343" y="208">structured intent</text>
-        <text x="629" y="184">category &#183; budget &#183;</text><text x="629" y="208">exclusions &#183; mode</text>
-        <text x="915" y="184">catalog engine ranks,</text><text x="915" y="208">policy caps the offer</text>
+        <text x="57" y="184">agent tool call</text><text x="57" y="208">wants to spend</text>
+        <text x="343" y="184">agent chooses the</text><text x="343" y="208">side effect</text>
+        <text x="629" y="184">ActionRequest &#183;</text><text x="629" y="208">budget &#183; effect</text>
+        <text x="915" y="184">guard() allows or</text><text x="915" y="208">blocks at runtime</text>
 
         <text x="57" y="296">questions and blanks</text><text x="57" y="320">found in a .docx</text>
         <text x="343" y="296">AI writes the</text><text x="343" y="320">answer text only</text>

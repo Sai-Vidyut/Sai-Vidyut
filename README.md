@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Sai-Vidyut/Sai-Vidyut/main/assets/hero-dark.svg">
-  <img alt="Sai Vidyut C — The model interprets. The code decides. Five products built since March 2026: Clip Management System, SatQuery AI, RazorFlow, DocNA, BluePrint." src="https://raw.githubusercontent.com/Sai-Vidyut/Sai-Vidyut/main/assets/hero-light.svg" width="100%">
+  <img alt="Sai Vidyut C — The model interprets. The code decides. Five products built since March 2026: Clip Management System, SatQuery AI, Peffle, DocNA, BluePrint." src="https://raw.githubusercontent.com/Sai-Vidyut/Sai-Vidyut/main/assets/hero-light.svg" width="100%">
 </picture>
 
 I build AI products where the model is one component, not the architecture. The interesting part is never the prompt — it's the boundary I put around it.
@@ -30,19 +30,19 @@ Ask questions about satellite imagery in plain language and get answers you can 
 <table>
 <tr><td>
 
-#### RazorFlow &nbsp;<sup>[repo](https://github.com/Sai-Vidyut/RazorFlow)</sup>
+#### Peffle &nbsp;<sup>[repo](https://github.com/Sai-Vidyut/Peffle) · [npm](https://www.npmjs.com/package/peffle) · [site](https://peffle.vercel.app)</sup>
 
-A merchant commerce agent that turns buyer intent into a policy-governed sale. Not a chatbot.
+Stop an AI agent before it spends your money. Local kill switch, spend caps, and approval gates for tool calls.
 
-<img src="https://raw.githubusercontent.com/Sai-Vidyut/Sai-Vidyut/main/assets/razorflow-admin.jpg" width="100%" alt="The RazorFlow merchant control plane: captured GMV, order and payment counters including policy blocks, and an audit trail of agent decisions, policy evaluations, checkouts and Razorpay outcomes.">
+<img src="https://raw.githubusercontent.com/Sai-Vidyut/Sai-Vidyut/main/assets/peffle-guard.jpg" width="100%" alt="Peffle blocking a charge_card call at execution time: daily limit $10, already spent $8, remaining $2 — five more dollars hits the cap and the call is blocked.">
 
-**Why it exists** — A model that can name products can also invent prices, undercut margin, and sell past a merchant's order cap. No merchant can ship that.
+**Why it exists** — Prompt instructions are not enforcement. If an agent can call a tool, the tool call needs a real execution-time boundary — or it will spend past whatever you asked it not to.
 
-**Key idea** — Gemini only produces a validated `StructuredIntent`: category, budget in paise, exclusions, sort, result mode. It never receives the catalog and never emits a SKU. Deterministic code owns everything downstream — product resolution, filtering, ranking — and a policy engine applies the discount ceiling, margin floor, and order cap to the final offer. Remove the API key and a deterministic parser drives the identical pipeline.
+**Key idea** — Every side effect runs inside `peffle.guard(request, () => …)`. Policy is a local JSON contract: budgets, action matches, allow/deny/approve effects. The agent never gets to execute first and apologize later — budget is checked and reserved at the boundary, and a kill switch stops subsequent guarded calls. No SaaS, no telemetry; SQLite ledger on disk.
 
-**Stack** — Next.js 16 · TypeScript · PostgreSQL + Prisma · Razorpay · Vitest · Playwright
+**Stack** — TypeScript · Node.js · better-sqlite3 · Vitest · MCP tool wrapping · npm CLI
 
-<sub>Built for the Razorpay Buildathon, AI Growth &amp; Agentic Commerce track. Runs locally. Figures above are the seeded demo merchant on Razorpay test mode — every row is a real audit event, including the declines.</sub>
+<sub>Published on npm as <code>peffle</code> (v0.1.7). The picture above is the product demo poster: a $5 charge blocked because $8 + $5 would exceed a $10 daily cap.</sub>
 
 </td></tr>
 </table>
@@ -91,16 +91,16 @@ Three of those products are the same idea wearing different clothes.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Sai-Vidyut/Sai-Vidyut/main/assets/pattern-dark.svg">
-  <img alt="One pattern, three products. RazorFlow: buyer intent in plain language, Gemini extracts a structured intent, the contract is category, budget, exclusions and mode, then a catalog engine ranks and policy caps the offer. DocNA: questions and blanks in a .docx, AI writes the answer text only, the contract is typed PlacementOp values, then an OOXML adapter edits a copy rather than the original. BluePrint: a one-line product idea, the model returns a structured plan, the contract is a Zod schema, then a Mermaid diagram is built from the plan data." src="https://raw.githubusercontent.com/Sai-Vidyut/Sai-Vidyut/main/assets/pattern-light.svg" width="100%">
+  <img alt="One pattern, three products. Peffle: an agent tool call that wants to spend, the agent chooses the side effect, the contract is ActionRequest plus budget and effect, then guard() allows or blocks at runtime. DocNA: questions and blanks in a .docx, AI writes the answer text only, the contract is typed PlacementOp values, then an OOXML adapter edits a copy rather than the original. BluePrint: a one-line product idea, the model returns a structured plan, the contract is a Zod schema, then a Mermaid diagram is built from the plan data." src="https://raw.githubusercontent.com/Sai-Vidyut/Sai-Vidyut/main/assets/pattern-light.svg" width="100%">
 </picture>
 
 <br>
 
 ### `03` &nbsp;Currently building
 
-**SatQuery AI** — Evidence-scoped conversation: instead of chatting about the imagery in general, you talk to a specific evidence region and the backend keeps the exchange bound to it.
+**Peffle** — Shipping the local enforcement surface: CLI walkthrough with peffle chat, MCP tool-handler wrapping, and Gemini-primary / Groq-fallback AI config for the installed CLI.
 
-**RazorFlow** — Separating what a buyer may see from what staff may change. Buyers observe policy *effects* on the desk; reading or mutating the guardrails requires a verified staff account.
+**SatQuery AI** — Evidence-scoped conversation: instead of chatting about the imagery in general, you talk to a specific evidence region and the backend keeps the exchange bound to it.
 
 <br>
 
@@ -120,8 +120,9 @@ Smaller things I build to answer a question I actually have.
 
 ```
 product surface   TypeScript · Next.js App Router · React · Tailwind
-systems & ai      Python · FastAPI · Pydantic · Gemini · provider fallback chains
-data              PostgreSQL · Prisma · SQLAlchemy · SQLite
+systems & ai      Python · FastAPI · Pydantic · Gemini · Groq · provider fallback chains
+agent runtime     peffle.guard() · MCP tool wrapping · local policy JSON
+data              PostgreSQL · Prisma · SQLAlchemy · SQLite · better-sqlite3
 storage           Azure Blob Storage
 geospatial        MapLibre GL · Google Earth Engine · GeoTIFF, optical + SAR
 media             FFmpeg · ExifTool
@@ -133,13 +134,13 @@ correctness       Zod · Vitest · Playwright · pytest
 ### `06` &nbsp;Build log
 
 ```
+2026-09-24   peffle                 peffle chat in CLI walkthrough
+2026-09-20   peffle                 npm v0.1.7 — Gemini primary, Groq fallback
+2026-09-19   peffle                 local guard(), spend caps, kill switch
 2026-09-06   satquery-ai            seasonality-aware Earth Engine change detection
-2026-08-29   razorflow              post-payment desk state, staff-only policy auth
-2026-08-28   razorflow              hybrid discovery: Gemini intent, deterministic catalog
 2026-08-21   docna                  document workspace pipeline and review UI
 2026-08-18   blueprint              in-blueprint AI assistant with chat and change flow
 2026-03-23   clip-management-system v1.0.0 feature complete
-2026-03-20   clip-management-system dashboard, sidebar filters, upload modal
 2026-03-18   clip-management-system FastAPI backend, React frontend, Azure Blob Storage
 ```
 
