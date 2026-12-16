@@ -78,6 +78,9 @@ jobs:
             case "$url" in
               # LinkedIn answers automated requests with 999 by design.
               *linkedin.com*) echo "skip   (bot-blocked)  $url"; continue ;;
+              # npm's website answers CI runners with 403; ask the registry instead,
+              # which still fails if the package is unpublished or renamed.
+              *npmjs.com/package/*) url="https://registry.npmjs.org/${url#*npmjs.com/package/}" ;;
             esac
             code="$(curl -sSL -o /dev/null -w '%{http_code}' --max-time 30 --retry 2 --retry-delay 3 "$url" || echo 000)"
             if [ "$code" = "000" ] || [ "$code" -ge 400 ]; then
